@@ -1,0 +1,47 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Telegram / Telethon sessions
+*.session
+*.session-journal
+
+# Logs
+*.log
+logs/
+data/*.log
+
+# Runtime data
+data/*
+!data/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual envs
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# macOS / Linux / Windows
+.DS_Store
+Thumbs.db
+
+# Build/cache
+.pytest_cache/
+.mypy_cache/
+.cache/
+
+# Lock files
+*.lock
+
+# Local databases
+*.sqlite
+*.sqlite3
