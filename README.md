@@ -38,10 +38,20 @@
 
 ```text
 Источники (каналы)  →  Telethon listener  →  [Премодерация?]
-                                              ↓ да
-                                    Aiogram → админ
-                                              ↓ одобрить
-                                    Telethon → канал назначения
+                                                      │
+                                   ┌──────────────────┴──────────────────┐
+                                   │                                     │
+                                 нет                                    да
+                                   │                                     │
+                                   ▼                                     ▼
+                 Telethon → канал назначения              Aiogram → админ
+                                                                         │
+                                                                         ▼
+                                                                   одобрить
+                                                                         │
+                                                                         ▼
+                                                        Telethon → канал назначения
+                                              
 ```
 
 - **Telethon** — подписка на новые сообщения в отслеживаемых чатах, загрузка медиа, публикация в целевой канал.
@@ -51,7 +61,7 @@
 
 ## Требуемые API и ключи
 
-Создайте файл **`.env`** (см. пример ниже).
+Файл **`.env`** (см. пример ниже).
 
 | Переменная | Обязательно | Назначение |
 |------------|-------------|------------|
@@ -64,7 +74,7 @@
 | `AI_MODEL` | нет | По умолчанию `openai/gpt-4o-mini` |
 | `AI_HTTP_REFERER`, `AI_APP_TITLE` | нет | Некоторые провайдеры просят заголовки для статистики |
 
-\*Без `ADMIN_IDS` панель недоступна; для премодерации желательно указать хотя бы одного админа.
+\*Без `ADMIN_IDS` панель недоступна; для премодерации **обязательно** указать хотя бы одного админа.
 
 ---
 
@@ -94,7 +104,7 @@ Session files, settings, and logs are stored in the **`data/`** directory.
 
 ---
 
-## Dependencies
+## Зависимости
 
 - **aiogram** — HTTP Bot API, handlers, FSM
 - **Telethon** — MTProto, channel reading and sending from user account
@@ -102,7 +112,3 @@ Session files, settings, and logs are stored in the **`data/`** directory.
 - **python-dotenv**, **pydantic** — config and environment
 
 ---
-
-## License
-
-MIT License — see [LICENSE](LICENSE) for details.
